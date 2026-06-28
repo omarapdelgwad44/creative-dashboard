@@ -13,6 +13,7 @@ class GeneralSettings extends Settings
     public bool $maintenance_mode;
     public ?string $site_logo;
     public ?string $site_favicon;
+    public ?string $auth_cover_image;
     public string $brand_name_1;
     public string $brand_name_2;
     public string $brand_icon;

@@ -12,6 +12,9 @@
     $brandName1 = $general->brand_name_1 ?? 'Creative';
     $brandName2 = $general->brand_name_2 ?? 'Dash';
     $brandIcon  = $general->brand_icon ?? 'bi-lightning-charge-fill';
+    $authCoverImage = $general->auth_cover_image;
+    $defaultAuthCover = 'https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80';
+    $authCoverUrl = $authCoverImage ? Storage::url($authCoverImage) : $defaultAuthCover;
 
     $googleFonts = [
         'inter'   => 'Inter:wght@300;400;500;600;700;800',
@@ -72,7 +75,7 @@
             </div>
         </div>
 
-        <div class="auth-image-side">
+        <div class="auth-image-side" style="background-image: url('{{ $authCoverUrl }}');">
             <div class="auth-image-overlay">
                 <div class="auth-image-content">
                     <h1 class="display-4 fw-bold text-white mb-4">Empower Your Business</h1>

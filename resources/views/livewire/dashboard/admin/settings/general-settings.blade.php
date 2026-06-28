@@ -111,6 +111,24 @@
                                 </div>
                                 @error('site_favicon_upload') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                             </div>
+                            {{-- Auth Cover Image --}}
+                            <div class="col-12 mt-2">
+                                <label class="form-label fw-semibold">{{ __('dashboard.auth_cover_image') }}</label>
+                                <p class="text-muted small mb-2">{{ __('dashboard.auth_cover_image_hint') }}</p>
+                                <div class="d-flex align-items-start gap-3 flex-wrap">
+                                    <div class="rounded-3 border overflow-hidden bg-light" style="width:160px;height:100px;">
+                                        @if($auth_cover_upload)
+                                            <img src="{{ $auth_cover_upload->temporaryUrl() }}" class="w-100 h-100" style="object-fit:cover;" alt="">
+                                        @elseif($auth_cover_image)
+                                            <img src="{{ Storage::url($auth_cover_image) }}" class="w-100 h-100" style="object-fit:cover;" alt="">
+                                        @else
+                                            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted small px-2 text-center">{{ __('dashboard.auth_cover_default') }}</div>
+                                        @endif
+                                    </div>
+                                    <input type="file" class="form-control @error('auth_cover_upload') is-invalid @enderror" wire:model="auth_cover_upload" accept="image/jpeg,image/png,image/jpg,image/webp">
+                                </div>
+                                @error('auth_cover_upload') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+                            </div>
                         </div>
                     </div>
                 </div>

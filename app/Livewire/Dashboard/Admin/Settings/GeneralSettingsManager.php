@@ -21,8 +21,10 @@ class GeneralSettingsManager extends Component
     public bool $maintenance_mode = false;
     public ?string $site_logo = null;
     public ?string $site_favicon = null;
+    public ?string $auth_cover_image = null;
     public $site_logo_upload;
     public $site_favicon_upload;
+    public $auth_cover_upload;
     public string $brand_name_1 = 'Creative';
     public string $brand_name_2 = 'Dash';
     public string $brand_icon = 'bi-lightning-charge-fill';
@@ -41,6 +43,7 @@ class GeneralSettingsManager extends Component
         $this->maintenance_mode = $settings->maintenance_mode;
         $this->site_logo        = $settings->site_logo;
         $this->site_favicon     = $settings->site_favicon;
+        $this->auth_cover_image = $settings->auth_cover_image;
         $this->brand_name_1     = $settings->brand_name_1 ?? 'Creative';
         $this->brand_name_2     = $settings->brand_name_2 ?? 'Dash';
         $this->brand_icon       = $settings->brand_icon ?? 'bi-lightning-charge-fill';
@@ -60,6 +63,7 @@ class GeneralSettingsManager extends Component
             'maintenance_mode' => 'boolean',
             'site_logo_upload' => 'nullable|image|max:2048',
             'site_favicon_upload' => 'nullable|image|max:1024|mimes:jpeg,png,jpg,gif,svg,webp,ico',
+            'auth_cover_upload'   => 'nullable|image|max:4096|mimes:jpeg,png,jpg,gif,webp',
             'brand_name_1'     => 'required|string|max:30',
             'brand_name_2'     => 'required|string|max:30',
             'brand_icon'       => 'required|string',
@@ -81,6 +85,13 @@ class GeneralSettingsManager extends Component
                     Storage::disk('public')->delete($settings->site_favicon);
                 }
                 $settings->site_favicon = $this->site_favicon_upload->store('settings', 'public');
+            }
+
+            if ($this->auth_cover_upload) {
+                if ($settings->auth_cover_image) {
+                    Storage::disk('public')->delete($settings->auth_cover_image);
+                }
+                $settings->auth_cover_image = $this->auth_cover_upload->store('settings', 'public');
             }
 
             $settings->site_name        = $this->site_name;
