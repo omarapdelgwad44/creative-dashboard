@@ -30,6 +30,7 @@ class UsersManagement extends Component
     public bool $is_active = true;
     public array $selectedRoles = [];
     public $avatar = null;
+    public ?string $editingUserAvatarUrl = null;
 
     public function mount(): void {}
 
@@ -46,6 +47,7 @@ class UsersManagement extends Component
             $this->selectedRoles = $user->roles->pluck('name')->toArray();
             $this->password = '';
             $this->password_confirmation = '';
+            $this->editingUserAvatarUrl = $user->avatar_url;
         } else {
             $this->resetForm();
         }
@@ -67,6 +69,7 @@ class UsersManagement extends Component
         $this->is_active = true;
         $this->selectedRoles = [];
         $this->avatar = null;
+        $this->editingUserAvatarUrl = null;
     }
 
     public function save(): void

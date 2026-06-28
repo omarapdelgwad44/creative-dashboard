@@ -126,8 +126,8 @@
                                 <div class="position-relative d-inline-block">
                                     @if($avatar)
                                         <img src="{{ $avatar->temporaryUrl() }}" class="rounded-circle" style="width:90px;height:90px;object-fit:cover;">
-                                    @elseif($editingUserId)
-                                        <img src="{{ User::find($editingUserId)?->avatar_url }}" class="rounded-circle" style="width:90px;height:90px;object-fit:cover;">
+                                    @elseif($editingUserAvatarUrl)
+                                        <img src="{{ $editingUserAvatarUrl }}" class="rounded-circle" style="width:90px;height:90px;object-fit:cover;" alt="">
                                     @else
                                         <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold fs-2" style="width:90px;height:90px;">
                                             {{ strtoupper(substr($name ?: 'U', 0, 1)) }}
